@@ -1,0 +1,60 @@
+### Shift API requests for VS Code REST Client.
+### Put your token in http-client.private.env.json (git-ignored), not in this file:
+### { "local": { "baseUrl": "http://localhost:8080", "token": "<supabase access_token>" } }
+### Then pick the "local" environment in the status bar.
+
+### Health (public)
+GET {{baseUrl}}/actuator/health
+
+### Create a shift
+# @name create
+POST {{baseUrl}}/api/shifts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Early shift",
+  "startsAt": "2027-01-05T08:00:00Z",
+  "endsAt": "2027-01-05T16:00:00Z",
+  "timeZone": "Europe/Dublin",
+  "status": "CONFIRMED",
+  "notes": "Bring badge"
+}
+
+### Get the created shift
+GET {{baseUrl}}{{create.response.headers.Location}}
+Authorization: Bearer {{token}}
+
+### List shifts in a range
+GET {{baseUrl}}/api/shifts?from=2027-01-01T00:00:00Z&to=2027-01-31T00:00:00Z
+Authorization: Bearer {{token}}
+
+### Replace the shift
+PUT {{baseUrl}}{{create.response.headers.Location}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Moved shift",
+  "startsAt": "2027-01-05T10:00:00Z",
+  "endsAt": "2027-01-05T18:00:00Z",
+  "timeZone": "Europe/Dublin",
+  "status": "CONFIRMED"
+}
+
+### Delete the shift
+DELETE {{baseUrl}}{{create.response.headers.Location}}
+Authorization: Bearer {{token}}
+
+### Validation error (expect 400 problem+json)
+POST {{baseUrl}}/api/shifts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": " ",
+  "startsAt": "2027-01-05T16:00:00Z",
+  "endsAt": "2027-01-05T08:00:00Z",
+  "timeZone": "Mars/Olympus_Mons",
+  "status": "CONFIRMED"
+}
