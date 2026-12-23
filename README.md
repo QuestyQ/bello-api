@@ -19,6 +19,8 @@ Requires JDK 25 and Docker.
 
 ## Roadmap
 
+How the work is planned day to day: [docs/ROADMAP.md](docs/ROADMAP.md).
+
 - [ ] Shift API with validation, error handling and JWT auth
 - [ ] Offline sync: idempotency keys and optimistic locking
 - [ ] Scheduling engine: free windows, collisions, timezone/DST safety
